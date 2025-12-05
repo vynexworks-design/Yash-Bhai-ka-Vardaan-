@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Class 10 Biology – Chapter-wise Test (150 Marks)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+    header {
+      padding: 16px;
+      background: #020617;
+      border-bottom: 1px solid #1f2937;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.2rem;
+    }
+    .sub {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: #020617;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      border: 1px solid #1f2937;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+    }
+    label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+    select, button, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid #374151;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+      box-sizing: border-box;
+    }
+    select:focus, textarea:focus {
+      outline: 2px solid #4b5563;
+    }
+    button {
+      margin-top: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      border: none;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+    button:hover {
+      filter: brightness(1.05);
+    }
+    .question {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #1f2937;
+    }
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: #9ca3af;
+      margin-bottom: 4px;
+    }
+    .q-text {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+    .options label {
+      margin-bottom: 3px;
+      font-size: 0.9rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      background: #111827;
+      border: 1px solid #374151;
+      margin-right: 6px;
+    }
+    .badge-topic {
+      background: #0f172a;
+      border-color: #4b5563;
+    }
+    .self-eval {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+    }
+    .small-radio {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: 8px;
+      font-size: 0.8rem;
+    }
+    .small-radio input {
+      width: auto;
+    }
+    .keypoints {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: #9ca3af;
+      display: none;
+      border-left: 2px solid #374151;
+      padding-left: 8px;
+    }
+    .toggle-key-btn {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      padding: 4px 8px;
+      width: auto;
+      background: #111827;
+    }
+    .results {
+      margin-top: 8px;
+      font-size: 0.9rem;
+    }
+    .results h2 {
+      font-size: 1rem;
+      margin-top: 0;
+    }
+    .weak-topic {
+      margin-bottom: 6px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #111827;
+      font-size: 0.75rem;
+      margin-right: 4px;
+      border: 1px solid #374151;
+    }
+    .hint {
+      font-size: 0.8rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+    @media (min-width: 720px) {
+      .flex-row {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+      }
+      .flex-row > div {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Class 10 Biology – Smart Chapter-wise Test</h1>
+    <div class="sub">
+      5 chapters · 30 marks each · 150 marks total · Auto-score MCQs + AI-style feedback on weak topics
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <div class="flex-row">
+        <div>
+          <label for="chapterSelect">
+            Select chapter for test (30 marks)
+          </label>
+          <select id="chapterSelect">
+            <option value="life">Life Processes</option>
+            <option value="control">Control and Coordination</option>
+            <option value="repro">How do Organisms Reproduce?</option>
+            <option value="heredity">Heredity and Evolution</option>
+            <option value="environment">Our Environment</option>
+          </select>
+        </div>
+        <div>
+          <label>
+            Mode
+          </label>
+          <div class="hint">
+            Right now the test runs for the selected chapter only.  
+            Give all 5 chapter tests to complete the full 150-mark set.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="testContainer" class="card">
+      <!-- Questions will be injected here -->
+    </div>
+
+    <div class="card">
+      <button id="submitBtn">Submit & Get Score + AI Feedback</button>
+      <div class="hint">
+        MCQs are checked automatically.  
+        For 2/3 marks & case study, first see “Key points”, then honestly mark yourself correct/incorrect.
+      </div>
+      <div id="results" class="results"></div>
+    </div>
+  </main>
+
+  <script>
+    // --------- DATA: Chapters, questions, topics, marks ---------
+
+    const chapters = {
+      life: {
+        name: "Life Processes",
+        totalMarks: 30,
+        questions: [
+          // 8 MCQs (1 mark each)
+          {
+            id: "L1",
+            type: "mcq",
+            marks: 1,
+            topic: "Nutrition in plants",
+            text: "In which part of the leaf does most photosynthesis occur?",
+            options: ["Upper epidermis", "Palisade mesophyll", "Spongy mesophyll only", "Lower epidermis"],
+            correct: 1
+          },
+          {
+            id: "L2",
+            type: "mcq",
+            marks: 1,
+            topic: "Photosynthesis equation",
+            text: "Which of the following correctly represents the balanced equation for photosynthesis?",
+            options: [
+              "6CO₂ + 12H₂O → C₆H₁₂O₆ + 6O₂ + 6H₂O",
+              "CO₂ + H₂O → C₆H₁₂O₆ + O₂",
+              "6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂",
+              "6CO₂ + 6H₂O → C₆H₁₂O₆ + 12O₂"
+            ],
+            correct: 2
+          },
+          {
+            id: "L3",
+            type: "mcq",
+            marks: 1,
+            topic: "Modes of nutrition",
+            text: "Which of the following is an example of holozoic nutrition?",
+            options: ["Amoeba", "Cuscuta", "Mushroom", "Yeast"],
+            correct: 0
+          },
+          {
+            id: "L4",
+            type: "mcq",
+            marks: 1,
+            topic: "Respiration",
+            text: "Where does the breakdown of pyruvate to CO₂, water and energy occur in a cell?",
+            options: ["Cytoplasm", "Nucleus", "Mitochondria", "Chloroplast"],
+            correct: 2
+          },
+          {
+            id: "L5",
+            type: "mcq",
+            marks: 1,
+            topic: "Double circulation",
+            text: "Double circulation in humans means:",
+            options: [
+              "Blood passes once through the heart in one cycle",
+              "Blood passes twice through the heart in one cycle",
+              "Blood passes through lungs twice",
+              "Blood passes through brain twice"
+            ],
+            correct: 1
+          },
+          {
+            id: "L6",
+            type: "mcq",
+            marks: 1,
+            topic: "Excretion in humans",
+            text: "The functional unit of the kidney is:",
+            options: ["Neuron", "Alveolus", "Nephron", "Neurilemma"],
+            correct: 2
+          },
+          {
+            id: "L7",
+            type: "mcq",
+            marks: 1,
+            topic: "Transpiration & xylem",
+            text: "Water is conducted in plants mainly through:",
+            options: ["Phloem", "Xylem", "Cortex", "Cambium"],
+            correct: 1
+          },
+          {
+            id: "L8",
+            type: "mcq",
+            marks: 1,
+            topic: "Transportation in humans",
+            text: "Which blood vessel carries deoxygenated blood from right ventricle to lungs?",
+            options: ["Aorta", "Pulmonary vein", "Pulmonary artery", "Vena cava"],
+            correct: 2
+          },
+
+          // 5 short questions (2 marks each)
+          {
+            id: "L9",
+            type: "short",
+            marks: 2,
+            topic: "Breathing vs respiration",
+            text: "Differentiate between breathing and respiration.",
+            keyPoints: [
+              "Breathing: physical process of inhalation and exhalation of air; occurs in lungs.",
+              "Respiration: biochemical process of oxidation of food to release energy; occurs in cells/mitochondria.",
+              "Breathing does not directly release energy; respiration releases usable energy (ATP)."
+            ]
+          },
+          {
+            id: "L10",
+            type: "short",
+            marks: 2,
+            topic: "Stomata",
+            text: "State two functions of stomata in leaves.",
+            keyPoints: [
+              "Allow exchange of gases (CO₂, O₂) for photosynthesis and respiration.",
+              "Allow loss of water vapour (transpiration), helping in cooling and upward movement of water."
+            ]
+          },
+          {
+            id: "L11",
+            type: "short",
+            marks: 2,
+            topic: "Translocation",
+            text: "What is translocation in plants? Which tissue is responsible for it?",
+            keyPoints: [
+              "Translocation: transport of food (sucrose and other substances) from leaves to other parts of plant.",
+              "It is carried out by the phloem tissue."
+            ]
+          },
+          {
+            id: "L12",
+            type: "short",
+            marks: 2,
+            topic: "Excretion in plants",
+            text: "How do plants excrete their waste products? Mention any two methods.",
+            keyPoints: [
+              "Storing wastes in old leaves, bark, or vacuoles which later fall off.",
+              "Excreting through resins, gums, latex, or through transpiration/gaseous release."
+            ]
+          },
+          {
+            id: "L13",
+            type: "short",
+            marks: 2,
+            topic: "Human heart valves",
+            text: "What is the role of valves in the human heart?",
+            keyPoints: [
+              "Valves ensure unidirectional flow of blood.",
+              "They prevent backflow of blood when chambers contract or relax."
+            ]
+          },
+
+          // 2 long questions (3 marks each)
+          {
+            id: "L14",
+            type: "long",
+            marks: 3,
+            topic: "Path of blood",
+            text: "Describe the path of blood circulation in humans, starting from the right atrium.",
+            keyPoints: [
+              "Right atrium → right ventricle → pulmonary artery → lungs (oxygenation).",
+              "Lungs → pulmonary veins → left atrium → left ventricle.",
+              "Left ventricle → aorta → body organs (oxygen used, CO₂ produced) → venae cavae → right atrium (cycle repeats)."
+            ]
+          },
+          {
+            id: "L15",
+            type: "long",
+            marks: 3,
+            topic: "Aerobic vs anaerobic",
+            text: "Compare aerobic respiration in humans with anaerobic respiration in yeast.",
+            keyPoints: [
+              "Aerobic (humans): occurs in mitochondria, needs oxygen, end products = CO₂ + H₂O + large amount of energy.",
+              "Anaerobic (yeast): occurs in cytoplasm, no oxygen, end products = ethanol + CO₂ + small amount of energy.",
+              "Aerobic completely oxidises glucose; anaerobic involves partial breakdown of glucose."
+            ]
+          },
+
+          // 1 case-based (6 marks)
+          {
+            id: "L16",
+            type: "case",
+            marks: 6,
+            topic: "Life processes integrated",
+            text: "A student runs 800 m on the playground. After running, his breathing and heartbeat are faster, and he starts sweating. Based on this situation, answer:\n(a) Why did the breathing rate increase?\n(b) Why did the heartbeat become faster?\n(c) How is sweating related to homeostasis?\n(d) Which life processes are directly involved here?",
+            keyPoints: [
+              "Breathing rate increases to supply more oxygen for increased rate of respiration in muscles.",
+              "Heartbeat becomes faster to transport oxygen and nutrients more quickly and remove CO₂.",
+              "Sweating helps in cooling the body; maintains body temperature (homeostasis).",
+              "Life processes involved: respiration, circulation, excretion, regulation of body temperature."
+            ]
+          }
+        ]
+      },
+
+      control: {
+        name: "Control and Coordination",
+        totalMarks: 30,
+        questions: [
+          // 8 MCQs
+          {
+            id: "C1",
+            type: "mcq",
+            marks: 1,
+            topic: "Neuron structure",
+            text: "The electrical impulse in a neuron is carried from:",
+            options: ["Dendrite to axon to axon terminal", "Axon to dendrite to cell body", "Cell body to dendrite only", "Axon terminal to dendrite"],
+            correct: 0
+          },
+          {
+            id: "C2",
+            type: "mcq",
+            marks: 1,
+            topic: "Reflex arc",
+            text: "In a reflex action, the impulse is first received by:",
+            options: ["Spinal cord", "Brain", "Effector organ", "Receptor"],
+            correct: 3
+          },
+          {
+            id: "C3",
+            type: "mcq",
+            marks: 1,
+            topic: "Plant hormones",
+            text: "Which plant hormone is mainly responsible for cell elongation in stem?",
+            options: ["Auxin", "Cytokinin", "Abscisic acid", "Ethylene"],
+            correct: 0
+          },
+          {
+            id: "C4",
+            type: "mcq",
+            marks: 1,
+            topic: "Tropic movements",
+            text: "Bending of a plant shoot towards light is called:",
+            options: ["Geotropism", "Phototropism", "Chemotropism", "Hydrotropism"],
+            correct: 1
+          },
+          {
+            id: "C5",
+            type: "mcq",
+            marks: 1,
+            topic: "Endocrine system",
+            text: "Which gland is called the 'master gland'?",
+            options: ["Thyroid", "Pituitary", "Adrenal", "Pancreas"],
+            correct: 1
+          },
+          {
+            id: "C6",
+            type: "mcq",
+            marks: 1,
+            topic: "Adrenaline",
+            text: "Adrenaline is secreted in response to:",
+            options: ["Low blood sugar", "Fear and anger (stress)", "Low calcium", "Dehydration"],
+            correct: 1
+          },
+          {
+            id: "C7",
+            type: "mcq",
+            marks: 1,
+            topic: "Brain parts",
+            text: "Which part of the brain controls posture and balance?",
+            options: ["Cerebrum", "Cerebellum", "Medulla oblongata", "Hypothalamus"],
+            correct: 1
+          },
+          {
+            id: "C8",
+            type: "mcq",
+            marks: 1,
+            topic: "Coordination",
+            text: "The gap between two neurons is called:",
+            options: ["Synapse", "Cleft", "Node", "Dendron"],
+            correct: 0
+          },
+
+          // short 2-mark
+          {
+            id: "C9",
+            type: "short",
+            marks: 2,
+            topic: "Reflex vs voluntary",
+            text: "Differentiate between reflex action and voluntary action.",
+            keyPoints: [
+              "Reflex: rapid, automatic, involuntary; often controlled by spinal cord; protective.",
+              "Voluntary: under conscious control, slower, involves brain decision-making."
+            ]
+          },
+          {
+            id: "C10",
+            type: "short",
+            marks: 2,
+            topic: "Plant growth towards light",
+            text: "How does auxin cause bending of a plant shoot towards light?",
+            keyPoints: [
+              "Auxin moves to the shaded side of the shoot.",
+              "Cells on the shaded side elongate more, causing the shoot to bend towards light."
+            ]
+          },
+          {
+            id: "C11",
+            type: "short",
+            marks: 2,
+            topic: "Insulin",
+            text: "What is the function of insulin? What happens if it is not secreted in sufficient amount?",
+            keyPoints: [
+              "Insulin regulates blood sugar by promoting uptake of glucose by cells and storage as glycogen.",
+              "Deficiency causes high blood sugar leading to diabetes mellitus."
+            ]
+          },
+          {
+            id: "C12",
+            type: "short",
+            marks: 2,
+            topic: "Brain protection",
+            text: "How is the human brain protected?",
+            keyPoints: [
+              "Protected by bony skull (cranium).",
+              "Surrounded by meninges and cushioned by cerebrospinal fluid (CSF)."
+            ]
+          },
+          {
+            id: "C13",
+            type: "short",
+            marks: 2,
+            topic: "Electrical vs chemical",
+            text: "How is information transmitted across a synapse?",
+            keyPoints: [
+              "Impulse reaches axon terminal and stimulates release of neurotransmitters.",
+              "Neurotransmitters diffuse across synaptic cleft and generate impulse in next neuron."
+            ]
+          },
+
+          // long 3-mark
+          {
+            id: "C14",
+            type: "long",
+            marks: 3,
+            topic: "Nervous vs hormonal",
+            text: "State any three differences between nervous control and hormonal control in humans.",
+            keyPoints: [
+              "Nervous: electrical/chemical, very fast, transmitted by neurons, short-lived, specific to target cells along pathways.",
+              "Hormonal: chemical only, slower, transported by blood, effects last longer, may affect multiple organs.",
+              "Nervous controls immediate responses; hormones maintain long-term changes like growth, metabolism."
+            ]
+          },
+          {
+            id: "C15",
+            type: "long",
+            marks: 3,
+            topic: "Tropic movements",
+            text: "Explain any three types of tropic movements in plants with one example each.",
+            keyPoints: [
+              "Phototropism: movement towards light (shoot bending towards light).",
+              "Geotropism: response to gravity (root shows positive geotropism, shoot negative).",
+              "Hydrotropism: response to water (roots grow towards water source)."
+            ]
+          },
+
+          // case 6-mark
+          {
+            id: "C16",
+            type: "case",
+            marks: 6,
+            topic: "Integrated control",
+            text: "A child accidentally touches a hot plate and immediately withdraws his hand. Afterwards, he feels pain and remembers the incident.\n(a) Name the type of action involved in immediate withdrawal.\n(b) Draw a simple reflex arc and label any two parts.\n(c) Why is this action considered protective?\n(d) Which parts of the nervous system help him remember the incident later?",
+            keyPoints: [
+              "Immediate withdrawal: reflex action.",
+              "Reflex arc: receptor → sensory neuron → spinal cord → motor neuron → effector (muscle).",
+              "Protective as it avoids severe damage by quick response without waiting for brain decision.",
+              "Memory and perception involve brain, especially cerebrum."
+            ]
+          }
+        ]
+      },
+
+      repro: {
+        name: "How do Organisms Reproduce?",
+        totalMarks: 30,
+        questions: [
+          // MCQs
+          {
